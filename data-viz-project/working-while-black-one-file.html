@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="A multimedia story about race, identity, opportunity and the experiences of Black professionals in corporate America." name="description"/>
+<title>Working While Black | A Multimedia Story</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<style>
+:root {
+  --color-ink: #191919;
+  --color-paper: #fffdf7;
+  --color-yellow: #ffd000;
+  --color-red: #ff373d;
+  --color-green: #087d29;
+  --color-white: #ffffff;
+  --font-display: 'Oswald', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4.5rem;
+  --content-width: 1140px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+body { margin: 0; background: var(--color-ink); color: var(--color-white); font-family: var(--font-body); line-height: 1.7; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+.skip-link { position: absolute; top: -50px; left: var(--space-2); z-index: 2000; padding: var(--space-1) var(--space-2); background: var(--color-white); color: var(--color-ink); }
+.skip-link:focus { top: var(--space-2); }
+.site-header { position: sticky; top: 0; z-index: 1000; background: var(--color-yellow); color: var(--color-ink); }
+.site-header .navbar { min-height: 72px; }
+.site-logo { color: var(--color-ink); font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; letter-spacing: 0.02em; }
+.site-logo:hover, .site-logo:focus { color: var(--color-ink); }
+.nav-link { color: var(--color-ink); font-size: 0.76rem; font-weight: 800; text-transform: uppercase; }
+.nav-link:hover, .nav-link:focus { color: var(--color-ink); text-decoration: underline; text-underline-offset: 4px; }
+.menu-toggle { border: 2px solid var(--color-ink); }
+.hero { position: relative; display: flex; min-height: min(760px, 88vh); align-items: center; overflow: hidden; padding: var(--space-6) 0; background: radial-gradient(circle at 82% 45%, #333 0, var(--color-ink) 42%); }
+.hero-content { position: relative; z-index: 1; }
+.eyebrow { margin-bottom: var(--space-2); color: var(--color-yellow); font-size: 0.76rem; font-weight: 800; letter-spacing: 0.17em; text-transform: uppercase; }
+.dark-eyebrow { color: var(--color-ink); }
+h1, h2, h3, .pull-quote blockquote { font-family: var(--font-display); text-transform: uppercase; line-height: 1.08; }
+.hero h1 { max-width: 900px; margin: var(--space-3) 0; font-size: clamp(4.5rem, 13vw, 9.5rem); }
+.hero h1 span { display: block; color: var(--color-yellow); }
+.hero-subtitle { max-width: 690px; margin-bottom: var(--space-2); font-size: clamp(1.25rem, 3vw, 1.75rem); font-weight: 700; line-height: 1.35; }
+.hero-deck { max-width: 650px; color: #e6e6e6; }
+.story-button { display: inline-block; margin-top: var(--space-3); border: 0; border-radius: 0; padding: 0.9rem 1.5rem; background: var(--color-yellow); color: var(--color-ink); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+.story-button:hover, .story-button:focus { background: var(--color-white); color: var(--color-ink); }
+.hero-mark { position: absolute; right: 2rem; bottom: 2rem; color: #a8a8a8; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.18em; writing-mode: vertical-rl; }
+.section-pad { padding: var(--space-6) 0; }
+.intro-section { background: var(--color-red); color: var(--color-ink); }
+.experience-section { background: var(--color-green); color: var(--color-white); }
+.inequality-section { background: var(--color-yellow); color: var(--color-ink); }
+.data-section { background: var(--color-red); color: var(--color-ink); }
+.solutions-section { background: var(--color-yellow); color: var(--color-ink); }
+.closing-section { background: var(--color-red); color: var(--color-ink); }
+.section-title { margin: 0 0 var(--space-3); font-size: clamp(2.6rem, 6vw, 4.6rem); }
+.section-intro { max-width: 760px; font-size: 1.08rem; }
+.story-figure { margin: 0; }
+.story-figure img { width: 100%; max-height: 460px; aspect-ratio: 4 / 3; object-fit: cover; }
+.story-figure figcaption { padding-top: 0.55rem; font-size: 0.72rem; line-height: 1.4; }
+.compact-figure img { max-height: 300px; }
+.pull-quote { max-width: 900px; margin: var(--space-5) auto; border-left: 8px solid var(--color-yellow); padding: var(--space-4); background: var(--color-ink); color: var(--color-white); }
+.pull-quote blockquote { margin: 0; font-size: clamp(2rem, 4vw, 3.2rem); }
+.pull-quote p { margin: var(--space-3) 0 0; color: var(--color-yellow); font-size: 0.78rem; font-weight: 800; }
+.quote-red { border-color: var(--color-red); }
+.quote-red p { color: var(--color-red); }
+.reading-width { max-width: 780px; margin: 0 auto; }
+.data-card, .map-card { padding: var(--space-3); background: var(--color-paper); color: var(--color-ink); box-shadow: 0 8px 24px rgb(0 0 0 / 12%); }
+.data-card h3, .map-card h3 { margin-bottom: var(--space-2); font-size: 1.55rem; }
+.data-embed { width: 100%; min-height: 360px; overflow: hidden; }
+.data-embed iframe { display: block; width: 100%; min-height: 360px; border: 0; }
+.map-embed, .map-embed iframe { min-height: 540px; }
+.data-source { margin: var(--space-2) 0 0; font-size: 0.72rem; line-height: 1.5; }
+.second-chart-placeholder { display: flex; min-height: 360px; align-items: center; justify-content: center; border: 2px dashed #777; padding: var(--space-3); background: #efefef; text-align: center; }
+.solution-card { padding: var(--space-3); background: var(--color-ink); color: var(--color-white); }
+.solution-card h3 { margin-bottom: var(--space-2); color: var(--color-yellow); font-size: 1.55rem; }
+.solution-card p { margin-bottom: 0; }
+.closing-section .section-title { max-width: 850px; }
+.site-footer { padding: var(--space-5) 0; background: var(--color-ink); color: var(--color-white); text-align: center; }
+.site-footer h2 { color: var(--color-yellow); font-size: 2rem; }
+.site-footer p { margin: var(--space-1) 0; font-size: 0.78rem; }
+.site-footer a { color: var(--color-yellow); }
+.photo-credits { color: #d1d1d1; }
+.back-to-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 900; display: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--color-yellow); color: var(--color-ink); font-size: 1.4rem; font-weight: 800; cursor: pointer; }
+.back-to-top.visible { display: block; }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 650ms ease, transform 650ms ease; }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+@media (max-width: 767.98px) {
+  .hero { min-height: 650px; }
+  .hero-mark { display: none; }
+  .section-pad { padding: var(--space-5) 0; }
+  .pull-quote { padding: var(--space-3); }
+  .data-card, .map-card { padding: var(--space-2); }
+  .data-embed, .data-embed iframe { min-height: 420px; }
+  .map-embed, .map-embed iframe { min-height: 540px; }
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .hero { min-height: 700px; }
+  .section-pad { padding: 3.5rem 0; }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .hero h1 { font-size: clamp(6rem, 10vw, 8rem); }
+}
+@media (min-width: 1200px) {
+  .hero { min-height: 760px; }
+}
+
+
+.short-chart-embed iframe { min-height: 190px; }
+
+
+/* Editorial layout update inspired by the supplied reference image */
+:root {
+  --color-ink: #1d1d1d;
+  --color-paper: #fffdf7;
+  --color-yellow: #ffd400;
+  --color-red: #ff343b;
+  --color-green: #087d2b;
+  --color-white: #ffffff;
+}
+body { background: var(--color-ink); }
+.site-header { margin: 18px auto 0; width: min(96%, 1240px); }
+.site-header .navbar { min-height: 58px; padding-inline: 1.25rem; }
+.site-logo { font-size: 1.35rem; }
+.hero {
+  width: min(96%, 1240px); min-height: 0; margin: 0 auto;
+  padding: 2.25rem 0 2.5rem; background: var(--color-red); color: var(--color-ink);
+}
+.hero-content { padding: 0 1.5rem; }
+.hero .eyebrow, .hero h1 span { color: var(--color-ink); }
+.hero h1 { max-width: 760px; margin: .5rem 0 1rem; font-size: clamp(3.4rem, 8vw, 6.4rem); }
+.hero-subtitle { max-width: 760px; font-size: clamp(1.1rem, 2.5vw, 1.45rem); }
+.hero-deck { color: #242424; }
+.hero-mark { color: #242424; }
+.story-button { background: var(--color-ink); color: var(--color-white); }
+.story-button:hover, .story-button:focus { background: var(--color-white); color: var(--color-ink); }
+.section-pad { width: min(96%, 1240px); margin: 0 auto; padding: clamp(2.2rem, 5vw, 4rem) 0; }
+.intro-section { background: var(--color-green); color: var(--color-white); }
+.intro-section .dark-eyebrow { color: var(--color-yellow); }
+.experience-section { background: var(--color-green); color: var(--color-white); }
+.inequality-section { background: var(--color-yellow); color: var(--color-ink); }
+.data-section { background: var(--color-red); color: var(--color-ink); }
+.solutions-section { background: var(--color-yellow); color: var(--color-ink); }
+.closing-section { background: var(--color-red); color: var(--color-ink); }
+.section-title { font-size: clamp(2.1rem, 5vw, 3.8rem); }
+.section-intro { max-width: 780px; }
+.story-figure { padding: .8rem; background: rgba(255,255,255,.16); }
+.story-figure img { width: 100%; max-height: 420px; aspect-ratio: 16 / 9; object-fit: cover; filter: saturate(1.22) contrast(1.04); }
+.story-figure figcaption { color: inherit; font-weight: 600; }
+.experience-section .story-figure { background: rgba(0,0,0,.12); }
+.pull-quote { margin-block: 2rem; }
+.data-card, .map-card { border: 0; border-radius: 0; box-shadow: 0 7px 20px rgb(0 0 0 / 13%); }
+.data-card h3, .map-card h3 { font-size: 1.35rem; }
+.data-source { color: #333; }
+.solution-card { border-top: 7px solid var(--color-red); border-radius: 0; }
+.site-footer { width: min(96%, 1240px); margin: 0 auto 18px; padding: 2.5rem 1rem; }
+.reveal { transition: opacity 500ms ease, transform 500ms ease; }
+@media (max-width: 767.98px) {
+  .site-header { margin-top: 8px; }
+  .site-header .navbar { min-height: 54px; }
+  .hero { padding: 2rem 0; }
+  .hero-content { padding-inline: 1.1rem; }
+  .hero h1 { font-size: clamp(3rem, 15vw, 4.6rem); }
+  .section-pad { padding: 2rem 0; }
+  .story-figure img { aspect-ratio: 4 / 3; }
+  .section-title { font-size: clamp(2rem, 10vw, 3rem); }
+}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation" class="navbar navbar-expand-lg container">
+<a class="navbar-brand site-logo" href="#home">WORKING WHILE BLACK.</a>
+<button aria-controls="siteNav" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler menu-toggle" data-bs-target="#siteNav" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse justify-content-end" id="siteNav">
+<ul class="navbar-nav gap-lg-3">
+<li class="nav-item"><a class="nav-link" href="#intro">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#experiences">Experiences</a></li>
+<li class="nav-item"><a class="nav-link" href="#inequality">Inequality</a></li>
+<li class="nav-item"><a class="nav-link" href="#data">Data</a></li>
+<li class="nav-item"><a class="nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</div>
+</nav>
+</header>
+<main id="main">
+<section aria-labelledby="hero-title" class="hero" id="home">
+<div class="container hero-content reveal">
+<p class="eyebrow">Race · Identity · Corporate America</p>
+<h1 id="hero-title">Working <span>While</span> Black.</h1>
+<p class="hero-subtitle">Behind the doors of corporate America, Black professionals are fighting to be seen, heard and valued.</p>
+<p class="hero-deck">A closer look at race, identity, opportunity and the everyday realities of navigating the American workplace.</p>
+<a class="btn story-button" href="#intro">Explore the story <span aria-hidden="true">↓</span></a>
+</div>
+<div aria-hidden="true" class="hero-mark">THE WORKPLACE. THE EXPERIENCE. THE REALITY.</div>
+</section>
+<section class="intro-section section-pad" id="intro">
+<div class="container">
+<div class="row align-items-center g-4 g-lg-5">
+<div class="col-lg-6 reveal">
+<p class="eyebrow dark-eyebrow">The bigger picture</p>
+<h2 class="section-title">Beyond the corporate image.</h2>
+<p>Companies often speak about diversity, equality and inclusion. But what happens when those promises do not match the everyday experiences of their employees?</p>
+<p>In a 2020 feature, <em>Fortune</em> asked Black employees what they wanted non-Black coworkers, supervisors and executives to understand about inclusion in the workplace. Their responses described racism, unequal opportunities, microaggressions and the pressure of navigating professional spaces where they may be underrepresented.</p>
+</div>
+<div class="col-lg-6 reveal">
+<figure class="story-figure">
+<img alt="Black women colleagues collaborating around a conference table during an office meeting" loading="lazy" src="https://images.pexels.com/photos/1181427/pexels-photo-1181427.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600"/>
+<figcaption>Black women collaborate during a workplace meeting. Photo: Christina Morillo/Pexels.</figcaption>
+</figure>
+</div>
+</div>
+<div class="reading-width extended-context"><h3>What Fortune set out to document</h3>
+<p>In June 2020, Fortune published Karen Yuan’s collection of responses from Black employees about what they wanted non-Black coworkers, supervisors and executives to understand about inclusion. The feature arrived as companies were making public statements about racial justice after George Floyd’s death. Yuan’s introduction questioned whether those statements would lead to lasting change inside workplaces. The responses came from people at different career levels and in fields that included technology, finance, media and entertainment, insurance, nonprofits, fashion and health. The article presents individual accounts rather than suggesting that one person can speak for every Black employee.</p>
+<p>The opening statistics in the feature place those accounts in a wider context. Fortune reported that more than half of Black employees had experienced racism at work, citing a study. It also reported that Black people made up 3.2 percent of executives and senior managers, and that only five Fortune 500 chief executives were Black at the time. The article also summarized wage comparisons: Black men were paid less than white men, while Black women earned less than both white men and white women in the cited study. These figures are historical figures published in 2020; they should not be read as current statistics.</p>
+<p>Yuan explains that the contributors’ responses were lightly edited and that only first names were published to protect their privacy. That detail matters when reading the feature: these are personal accounts shared by people who chose to describe their experiences, not a survey that claims to represent every workplace. Together, however, the responses reveal recurring concerns about representation, treatment, advancement, pay and whether employers follow through on their promises.</p>
+<h3>Representation is only the beginning</h3>
+<p>One contributor, Bryan, described moving up in a company and gradually seeing fewer Black employees until he was the only one. He also said women and Black employees were pushed out of leadership. After learning that he was paid less than half as much as white colleagues, he raised the issue with human resources and his manager. He said their response was dishonest, and he eventually resigned. His account connects representation at the top of an organization with the way employees are treated and compensated.</p>
+<p>Sanaa, a nonprofit executive, pointed out that the problems described in the private sector also appear in nonprofits. She described leadership in that field as predominantly white and male while many of the workers are women of color. Her response challenges organizations that call for change elsewhere to examine their own leadership and decision-making structures. The issue, as she frames it, is not simply whether people of color are employed, but whether inclusion is visible where decisions are made.</p>
+<p>Rachael made a related point about the difference between diversity and inclusion. Her response argues that being physically present in a room is not enough if employees cannot contribute to the decisions made there. Her words give this project its central question: who is invited in, and who is actually heard once they arrive?</p></div>
+</div>
+</section>
+<section class="experience-section section-pad" id="experiences">
+<div class="container">
+<div class="row align-items-end g-3 mb-4">
+<div class="col-lg-8 reveal">
+<p class="eyebrow">Chapter 01 · Workplace experiences</p>
+<h2 class="section-title">The invisible barrier.</h2>
+<p class="section-intro">Being present in the workplace does not always mean being included. Employees describe navigating spaces where representation, opportunity and belonging are not always equally shared.</p>
+</div>
+<div class="col-lg-4 reveal">
+<figure class="story-figure compact-figure">
+<img alt="Three Black women colleagues having a serious discussion at an office meeting" loading="lazy" src="https://images.pexels.com/photos/1181415/pexels-photo-1181415.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200"/>
+<figcaption>Colleagues take part in a workplace discussion. Photo: Christina Morillo/Pexels.</figcaption>
+</figure>
+</div>
+</div>
+<aside aria-label="Pull quote from Rachael in Fortune" class="pull-quote reveal">
+<blockquote>“There’s a major difference between diversity and inclusiveness.”</blockquote>
+<p>— Rachael, 36 · <em>Fortune</em>, June 2020</p>
+</aside>
+<p class="reading-width">Rachael’s response makes a distinction between being represented and being included in meaningful decisions. A workplace can bring people from different backgrounds into the room while still failing to give them influence, respect or an equal voice.</p>
+<div class="reading-width extended-context"><h3>Being the only one in the room</h3>
+<p>Several contributors described the experience of being one of very few Black people in a professional setting. Dee wrote about being the only person who looked like her in meetings, conferences and networking spaces. She described pressure to adapt to another group’s culture, even while being a citizen of the same country. She also described the risk of correcting assumptions about her community when speaking up could threaten her job. Her account shows how isolation can affect both everyday interactions and the ability to advocate for oneself.</p>
+<p>Dee also connected underrepresentation to advancement. She described having qualifications equal to or stronger than peers while being passed over for promotions for reasons such as being seen as too serious or not having the right personal connection. She saw opportunities, sponsorship and second chances being extended to others while she struggled to find examples of people like herself in positions she hoped to reach. She also described pressure to be perfect because she feared that a mistake could be treated as a reflection on her race rather than as an ordinary workplace error.</p>
+<p>Kelli described a different but related experience: coworkers sometimes treated her racial identity as something to notice only when it was convenient for them. She felt expected to provide insight into the “Black experience,” as if one person could represent the opinions of an entire community. At other times, she felt pressure not to draw attention to her Blackness in order to make others comfortable. Her account illustrates how employees can be asked to represent a group while still being discouraged from expressing their own identity fully.</p>
+<h3>Microaggressions and assumptions</h3>
+<p>Other contributors described comments and behavior that made the workplace feel unwelcoming. Azizza wrote that being one of very few people of color in an office could make diversity efforts feel superficial. She described working harder than white colleagues to receive equal respect and suppressing parts of her personality to avoid being labeled with stereotypes such as “angry” or “sassy.” Her response connects representation to the pressure some employees feel to manage how others interpret their behavior.</p>
+<p>In the section titled “Don’t touch my hair,” Marion described coworkers touching Black employees’ hair, confusing Black colleagues with one another and applying different standards to appearance. She also questioned why Black women could have the right education and experience yet see so few women who looked like them in senior roles. JP described feeling unable to bring their whole self to work while feeling pressure to cover aspects of their identity. These accounts show how comments about appearance and assumptions about professionalism can affect a person’s sense of belonging.</p>
+<p>Charlotte described being called aggressive and frightening by a manager and being compared to a gorilla by a colleague. She emphasized that these comments came from people who considered themselves allies. Monica recalled a senior leader making a joke that linked her ability to afford a luxury vehicle with illegal activity. The examples are different, but each contributor describes a workplace where stereotypes shaped how colleagues interpreted Black identity, appearance or success.</p>
+<h3>When the pressure follows employees through the day</h3>
+<p>Qwen, who worked in an information technology environment dominated by white men, described feeling isolated and constantly alert to how colleagues viewed her. She wrote about watching senior roles go to white colleagues she believed were less qualified, while she worried that speaking with emotion would lead to an “angry Black woman” label. She also described the pain of seeing coworkers continue with ordinary work conversations after racist violence in the country, while she was struggling emotionally. Her account makes clear that employees do not leave their experiences of race at the office door, and that a lack of empathy from coworkers can deepen isolation.</p>
+<p>The feature does not claim that every Black employee has the same experience. Instead, these contributors describe specific situations in different workplaces. Reading them together helps show why apparently small interactions, unequal expectations and a lack of representation can accumulate into a larger experience of exclusion.</p></div>
+</div>
+</section>
+<section class="inequality-section section-pad" id="inequality">
+<div class="container">
+<div class="row g-4 align-items-center">
+<div class="col-lg-7 reveal">
+<p class="eyebrow dark-eyebrow">Chapter 02 · Opportunity and recognition</p>
+<h2 class="section-title">The cost of being overlooked.</h2>
+<p>Career advancement is often described as the result of hard work and qualifications. But unequal pay, promotions, mentorship and access to leadership raise important questions about fairness in corporate America.</p>
+<p>In the original <em>Fortune</em> feature, employees described being passed over for promotions, seeing fewer people who looked like them in senior positions and watching opportunities reach colleagues while remaining out of reach for them.</p>
+</div>
+<div class="col-lg-5 reveal">
+<figure class="story-figure">
+<img alt="A Black woman professional in business attire sits in a conference room holding a clipboard" loading="lazy" src="https://images.pexels.com/photos/8761726/pexels-photo-8761726.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400"/>
+<figcaption>A professional prepares for a workplace meeting. Photo: Pavel Danilyuk/Pexels.</figcaption>
+</figure>
+</div>
+</div>
+<aside aria-label="Pull quote excerpt from Rachael in Fortune" class="pull-quote quote-red reveal">
+<blockquote>“I am intelligent, kind, and resilient.”</blockquote>
+<p>— Tarshia, 52 · Fortune, June 2020</p>
+</aside>
+<p class="reading-width">Rachael’s full response continues by calling for Black employees to contribute to the decision-making process. The distinction is important: access to a workplace is not the same as having a meaningful role in shaping it.</p>
+<div class="reading-width extended-context"><h3>Access to opportunity is not always equal</h3>
+<p>The Fortune responses describe advancement as more than a matter of doing good work. Dee said she saw opportunities, sponsorship and second chances extended to others while she struggled to find comparable support. Kimani described coworkers who recognized the quality of his work but did not build relationships with him outside formal tasks. He explained that informal social connections could influence who receives mentoring, sponsorship, promotions and raises. When professional networks form around social activities that exclude some employees, access to opportunity can be affected even when the organization’s formal policies appear neutral.</p>
+<p>Kimani also described the importance of allies who did more than express approval. In his account, meaningful support came from people who used their influence to help him advance, offered mentoring and sponsored his growth. Bernard, who had held executive positions, described hiding parts of his Black culture because he believed that was required to fit a corporate image. He also wrote about feeling restricted in the emotions he could show and lacking mentors who could help him navigate the system. By the time he learned how to move through those networks, he felt important opportunities had already passed.</p>
+<p>Promotion decisions also appear in several other accounts. Dee described being passed over despite having credentials comparable to peers. Marion questioned the limited visibility of Black women in higher positions even when they had the right education and experience. Tamara described doubts about her ability to advance after experiencing bias in performance reviews and promotion opportunities. These accounts do not provide a complete audit of each employer’s promotion process, but they show how employees experienced the decisions and how those decisions affected their confidence in their futures.</p>
+<h3>Pay, leadership and the gap between statements and action</h3>
+<p>Pay is another recurring issue in the feature. Bryan said he discovered he was earning less than half of what white colleagues earned for work he was doing. In the “Walking the walk” section, Adrienne described seeing Black employees paid less than white employees for the same work and seeing inexperienced white colleagues given chances to try new positions. Her response challenges leaders to examine whether they extend trust and room to grow consistently.</p>
+<p>Fortune’s introduction also summarized wage and leadership statistics from studies available when the story was published in 2020. The article reported that Black men earned 13 percent less than white men, while Black women earned 39 percent less than white men and 21 percent less than white women. It also reported that Black employees asked for promotions and raises at about the same rate as white women but received worse results. These figures are the historical figures cited in the 2020 article, not updated measurements for today.</p>
+<p>Leadership matters in these accounts because people in senior positions influence hiring, assignments, pay, promotions and workplace culture. Sacha described a senior leader who publicly spoke about diversity but, according to her account, privately showed bias toward Black women. When a team member raised concerns with human resources, that person was moved elsewhere. Sacha also described being pressured to accept a less-experienced person connected to the leader. Her account raises questions about whether complaint systems can be trusted when the people being reported hold power.</p>
+<p>Tamara described working in diversity and inclusion while still witnessing conversations about hiring that made her question whether everyone in the organization supported the stated goals. She also described Black employees leaving as quickly as the organization hired them. Her experience points to a difference between recruiting diverse employees and creating conditions in which they want and are able to stay.</p>
+<h3>What meaningful support looks like</h3>
+<p>The contributors distinguish between symbolic gestures and practical support. Kimani described the value of colleagues who mentor and sponsor employees. Adrienne called for leaders to examine their own assumptions, fund employee resource groups and stop placing all nonwhite employees into one broad category. Charlene described hearing a racist conversation and being frustrated when human resources immediately excused it by suggesting no harm was intended. She argued that employees should be held accountable for their words and actions.</p>
+<p>Katherine called for more than one-time listening sessions. She urged companies to invest in racial equality, commit to diversity in hiring at every level, develop talent and create action plans to address systemic racism within company culture and leadership. Across the responses, the shared demand is not for a statement alone. Contributors want their employers’ decisions, resources and everyday conduct to match the values those employers announce publicly.</p></div>
+</div>
+</section>
+<section class="data-section section-pad" id="data">
+<div class="container">
+<p class="eyebrow dark-eyebrow">Chapter 03 · Data and representation</p>
+<h2 class="section-title">The numbers tell another part of the story.</h2>
+<p class="section-intro">Personal accounts show what workplace inequality can feel like. Data can help reveal broader patterns in pay, advancement and geography.</p>
+<div class="row g-4 mt-2">
+<div class="col-lg-6">
+<article class="data-card h-100">
+<h3>01. Black women face a promotion gap</h3>
+<div class="data-embed">
+<iframe aria-label="Datawrapper chart about the promotion gap for Black women" frameborder="0" loading="lazy" scrolling="no" src="https://datawrapper.dwcdn.net/AV1Sc/1/" title="Black Women Face a Promotion Gap — Datawrapper chart"></iframe>
+</div>
+<p class="data-source">Chart: Student-created Datawrapper graphic. Add the original dataset, organization and year here before publishing.</p>
+</article>
+</div>
+<div class="col-lg-6">
+<article class="data-card h-100">
+<h3>02. Black women earn less than white women</h3>
+<div class="data-embed short-chart-embed">
+<iframe aria-label="Bar chart comparing earnings of Black women and white women" frameborder="0" loading="lazy" scrolling="no" src="https://datawrapper.dwcdn.net/tfy1Z/1/" title="Black Women Earn Less Than White Women — Datawrapper chart"></iframe>
+</div>
+<p class="data-source">Chart: Student-created Datawrapper graphic. Add the original dataset, organization and year here before publishing.</p>
+</article>
+</div>
+</div>
+<article class="map-card mt-4">
+<h3>03. The geographic picture: the wage gap for Black women</h3>
+<div class="data-embed map-embed">
+<iframe aria-label="Datawrapper map showing the wage gap for Black women across the United States" frameborder="0" loading="lazy" scrolling="no" src="https://datawrapper.dwcdn.net/J6nvU/1/" title="The Wage Gap for Black Women Across the United States — Datawrapper map"></iframe>
+</div>
+<p class="data-source">Map: Student-created Datawrapper graphic. Add the original dataset, organization and year here before publishing.</p>
+</article>
+<div class="reading-width extended-context"><h3>The figures Fortune reported in 2020</h3>
+<p>At the beginning of Karen Yuan’s feature, Fortune used research figures to place the personal accounts in a broader context. The article reported that more than half of Black employees had experienced racism at work, citing a study. It also reported that Black people represented 3.2 percent of executives and senior managers and that only five Fortune 500 companies had Black CEOs at that time. In its discussion of pay, the article cited research showing that Black men earned 13 percent less than white men, while Black women earned 39 percent less than white men and 21 percent less than white women.</p>
+<p>These numbers belong to the article’s 2020 reporting context. They should be attributed to Fortune’s cited studies and not presented as current 2026 figures. They also measure different things: workplace experiences, representation in senior positions and earnings comparisons. Keeping those measures separate helps readers avoid treating one statistic as an explanation for every experience described by the contributors.</p>
+<h3>How the data connects to the testimony</h3>
+<p>The personal accounts add detail that a percentage cannot show. Bryan’s experience of discovering a large pay difference gives a human example of the wage issue raised in the introduction. Dee’s description of being passed over despite her qualifications connects to the discussion of promotion outcomes. Sanaa’s comments about nonprofit leadership and the responses from other contributors show why representation at senior levels is part of the conversation, not simply a matter of how many people are hired into entry-level jobs.</p>
+<p>The three Datawrapper graphics in this project focus on promotion, earnings and geography. They are separate student-created visualizations and need their own complete source notes. Each caption should identify the dataset or organization, the year covered and exactly what the graphic measures. The Fortune article is the source for the personal accounts and the historical statistics summarized above; it should not automatically be listed as the data source for a chart unless that chart actually uses data from the article.</p>
+<p>A chart can make a difference visible, but readers still need to know what is being compared. A wage gap may refer to median annual earnings, hourly pay or another measure. A promotion gap may compare promotion rates across groups or examine a particular stage of a career. A map may show state-by-state differences rather than a national average. The source note and labels should answer those questions so the visual does not imply more than the underlying data can support.</p>
+<p>Numbers and testimony serve different purposes in this story. The figures help describe patterns at a population level; the contributors explain what workplace experiences can look and feel like. Neither replaces the other. A responsible reading keeps the date, source and limits of each statistic visible while allowing the people quoted in the feature to speak through their own experiences.</p></div>
+</div>
+</section>
+<section class="solutions-section section-pad" id="solutions">
+<div class="container">
+<div class="row align-items-center g-4">
+<div class="col-lg-7 reveal">
+<p class="eyebrow">Chapter 04 · Moving forward</p>
+<h2 class="section-title">Changing the narrative.</h2>
+<p class="section-intro">Real inclusion requires more than statements and promises. It requires consistent action, accountability and opportunities for Black employees to grow and lead.</p>
+</div>
+<div class="col-lg-5 reveal">
+<figure class="story-figure">
+<img alt="Two women colleagues review workplace data during a corporate presentation" loading="lazy" src="https://images.pexels.com/photos/8424551/pexels-photo-8424551.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400"/>
+<figcaption>Colleagues review information during a business presentation. Photo: Pavel Danilyuk/Pexels.</figcaption>
+</figure>
+</div>
+</div>
+<div class="row g-3 mt-4">
+<div class="col-md-4"><article class="solution-card h-100"><h3>01. Representation</h3><p>Martin called for actively recruiting, hiring and promoting Black employees, especially into leadership, and for reaching talent through HBCUs and major metropolitan areas.</p></article></div>
+<div class="col-md-4"><article class="solution-card h-100"><h3>02. Accountability</h3><p>Charlene urged employers to hold people accountable for racist words and actions. Adrienne called for leaders to examine their own bias and provide real support for employee resource groups.</p></article></div>
+<div class="col-md-4"><article class="solution-card h-100"><h3>03. Opportunity</h3><p>Kimani described the value of mentors and sponsors who use their influence to help employees grow. Katherine called for talent development and action plans that address workplace culture.</p></article></div>
+</div>
+</div>
+</section>
+<section class="closing-section section-pad">
+<div class="container reveal">
+<p class="eyebrow dark-eyebrow">The conversation continues</p>
+<h2 class="section-title">The conversation doesn't end here.</h2>
+<p class="reading-width">The people quoted in Karen Yuan’s Fortune feature are asking employers to make inclusion visible in everyday decisions: who is hired, who is promoted, who is paid fairly, whose concerns are taken seriously and who receives support. Their accounts do not describe one single experience shared by every Black employee. They do show why public statements are not enough when workers continue to describe exclusion, unequal treatment and barriers to advancement. The conversation continues when organizations turn their promises into actions that employees can actually see.</p>
+<a class="btn story-button" href="https://fortune.com/longform/working-while-black-in-corporate-america-racism-microaggressions-stories/" rel="noopener noreferrer" target="_blank">Read the original <em>Fortune</em> story ↗</a>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container">
+<h2>WORKING WHILE BLACK.</h2>
+<p>A multimedia reimagining of Karen Yuan's <em>Fortune</em> feature, originally published June 16, 2020.</p>
+<p>Original reporting: <a href="https://fortune.com/longform/working-while-black-in-corporate-america-racism-microaggressions-stories/" rel="noopener noreferrer" target="_blank"><em>Fortune</em> · Karen Yuan</a></p>
+<p>Student journalism project · 2026</p>
+<p class="photo-credits">Photos: Christina Morillo and Pavel Danilyuk via <a href="https://www.pexels.com/" rel="noopener noreferrer" target="_blank">Pexels</a>.</p>
+</div>
+</footer>
+<button aria-label="Back to top" class="back-to-top" id="backToTop" type="button">↑</button>
+<script>
+    window.addEventListener("message", function (event) {
+      if (!event.data || !event.data["datawrapper-height"]) return;
+      const frames = document.querySelectorAll("iframe");
+      Object.entries(event.data["datawrapper-height"]).forEach(([frameId, height]) => {
+        frames.forEach((frame) => {
+          if (frame.contentWindow === event.source) frame.style.height = `${height}px`;
+        });
+      });
+    });
+  </script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Reveal story sections as readers scroll. This is the site's custom interaction.
+const revealItems = document.querySelectorAll('.reveal');
+
+if ('IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealItems.forEach((item) => revealObserver.observe(item));
+} else {
+  revealItems.forEach((item) => item.classList.add('is-visible'));
+}
+
+// Show a back-to-top control after the reader scrolls down the page.
+const backToTop = document.getElementById('backToTop');
+
+window.addEventListener('scroll', () => {
+  backToTop.classList.toggle('visible', window.scrollY > 500);
+});
+
+backToTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+</script>
+</body>
+</html>
